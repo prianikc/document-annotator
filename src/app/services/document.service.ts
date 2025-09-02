@@ -1,7 +1,6 @@
 import {Injectable, WritableSignal, signal, inject} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Document} from '../models/document.model';
-import {AnnotationService} from './annotation-service';
 
 @Injectable({
   providedIn: 'root'

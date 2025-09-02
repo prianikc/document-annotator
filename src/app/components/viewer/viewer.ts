@@ -71,8 +71,6 @@ export class Viewer implements OnInit {
     console.log({
       id,
       name,
-      type: 'pdf',
-      format: 'A4',
       date: new Date().toISOString(),
       pages,
       annotations

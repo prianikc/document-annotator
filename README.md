@@ -1,59 +1,65 @@
-# DocumentAnnotator
+# Document Viewer with Annotations
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.5.
+Приложение для просмотра документов с возможностью добавления и управления аннотациями.
 
-## Development server
+Для того чтобы добавить аннотацию кликните средней кнопкой мышки по странице документа
 
-To start a local development server, run:
+## Реализованные возможности
 
-```bash
-ng serve
-```
+- 📄 Загрузка документа по ID
+- 👁️ Просмотр всех страниц документа в viewer'е
+- 🔍 Масштабирование отдельных страниц
+- 🖱️ Drag & Drop для перемещения страниц
+- 📝 Добавление аннотаций к страницам
+- 🎯 Drag & Drop для перемещения аннотаций
+- 🔄 Сброс масштабирования и позиционирования
+- 💾 Сохранение документа с аннотациями
+- 🗑️ Удаление всех аннотаций
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Плюсы реализации
 
-## Code scaffolding
+### Архитектурные преимущества
+- **Чистая архитектура** - компоненты разделены по ответственности
+- **TypeScript** - строгая типизация для лучшей поддержки кода
+- **Angular Material** - единый UI фреймворк без лишних зависимостей
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Функциональные преимущества
+- **Интуитивный интерфейс** - пользователи легко понимают как работать с аннотациями
+- **Адаптивное масштабирование** - каждая страница масштабируется независимо
+- **Сохраняемое состояние** - позиции и масштаб аннотаций сохраняются при изменениях
+- **Быстрая навигация** - все страницы документа отображены в виде списка
 
-```bash
-ng generate component component-name
-```
+### Технические преимущества
+- **Минимальные зависимости** - только Angular Material
+- **Компонентный подход** - переиспользуемые компоненты
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-```bash
-ng generate --help
-```
+## Минусы реализации
 
-## Building
+### Ограничения текущей реализации
+- **Нет локального сохранения** - аннотации не сохраняются в localStorage
+- **Базовый функционал аннотаций** - ограниченный набор инструментов для аннотирования
+- **Нет групповых операций** - нельзя выделять несколько аннотаций одновременно
+- **Ограниченные типы аннотаций** - только текстовые аннотации
 
-To build the project run:
+### Производительность
+- **Большие документы** - могут быть проблемы с производительностью при 50+ страницах
+- **Множественные аннотации** - большое количество аннотаций на одной странице может замедлить рендеринг
 
-```bash
-ng build
-```
+### UX ограничения
+- **Нет undo/redo** - отсутствие истории действий
+- **Ограниченное форматирование** - базовые возможности редактирования текста аннотаций
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Известные проблемы и способы решения
 
-## Running unit tests
+### Проблема 1: Потеря аннотаций при перезагрузке
+- **Проблема**: Аннотации не сохраняются в localStorage
+- **Решение**: Добавить сервис для работы с localStorage
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Проблема 2:  Производительность с большими документами
+- **Проблема**: Медленная работа при 50+ страницах
+- **Решение**: Реализовать виртуализацию страниц
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Проблема 3: Нет различных типов аннотаций
+- **Проблема**: Только текстовые аннотации
+- **Решение**: Создать фабрику аннотаций

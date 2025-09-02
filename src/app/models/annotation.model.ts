@@ -1,10 +1,10 @@
 export interface Annotation {
   id: string;
   text: string;
-  x: number;  // позиция в %
-  y: number;  // позиция в %
-  width: number; // ширина в px
-  height: number; // высота в px
+  x: number;
+  y: number;
+  width: number;
+  height: number;
   color: string;
   zIndex: number;
   page: number;

@@ -17,7 +17,7 @@ export class AnnotationService {
 
   updateAnnotation(id: string, changes: Partial<Annotation>): void {
     this.annotationsSignal.update(annotations =>
-      annotations.map(a => a.id === id ? { ...a, ...changes } : a)
+      annotations.map(a => a.id === id ? {...a, ...changes} : a)
     );
   }
 
@@ -27,14 +27,5 @@ export class AnnotationService {
 
   clearAnnotations(): void {
     this.annotationsSignal.set([]);
-  }
-
-  bringToFront(id: string): void {
-    this.annotationsSignal.update(annotations => {
-      const maxZIndex = Math.max(...annotations.map(a => a.zIndex), 0);
-      return annotations.map(a =>
-        a.id === id ? { ...a, zIndex: maxZIndex + 1 } : a
-      );
-    });
   }
 }

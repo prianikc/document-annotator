@@ -18,6 +18,10 @@
     align-items: center;
   }
 
+  .image-annotation-wrapper {
+    cursor: pointer;
+  }
+
   .drag-container {
     position: relative;
     display: inline-block;
@@ -28,6 +32,8 @@
     position: relative;
     display: inline-block;
     transform-origin: 0 0;
+
+
 
     .document-image {
       display: block;

@@ -13,6 +13,7 @@ import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
 import {Annotation} from '../../models/annotation.model';
 import {AnnotationService} from '../../services/annotation-service';
+import {FormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-page-component',
@@ -20,7 +21,8 @@ import {AnnotationService} from '../../services/annotation-service';
     CdkDrag,
     MatIcon,
     MatIconButton,
-    MatButton
+    MatButton,
+    FormsModule
   ],
   templateUrl: './page-component.html',
   styleUrl: './page-component.scss'
@@ -100,6 +102,10 @@ export class PageComponent {
     };
   }
 
+  updateAnnotationText(annotationId: string, text: string): void {
+    this.annotationService.updateAnnotation(annotationId, {text});
+  }
+
   private createNewAnnotation(x: number, y: number): Annotation {
     const annotations = this.currentAnnotations();
     const maxZIndex = annotations.length > 0
@@ -108,7 +114,7 @@ export class PageComponent {
 
     return {
       id: crypto.randomUUID(),
-      text: 'Нажмите для редактирования',
+      text: '',
       x,
       y,
       width: this.DEFAULT_ANNOTATION_WIDTH,
@@ -133,11 +139,11 @@ export class PageComponent {
   }
 
   calculateAbsoluteAnnotationX(annotation: Annotation): number {
-    return (annotation.x);
+    return annotation.x;
   }
 
   calculateAbsoluteAnnotationY(annotation: Annotation): number {
-    return (annotation.y);
+    return annotation.y;
   }
 
   getScaleDisplayValue(): string {

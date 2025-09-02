@@ -5,13 +5,21 @@ mat-toolbar {
   background-color: #d7e3ff;
   z-index: 3000;
   margin-bottom: 70px;
+
+  .title {
+    color: #005cbb;
+    font-weight: 500;
+  }
+
   .spacer {
     flex: 1 1 auto;
   }
+
   button {
     margin-left: 8px;
   }
 }
-.content-wrapper{
+
+.content-wrapper {
   margin-top: 70px;
 }

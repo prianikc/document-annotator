@@ -21,7 +21,6 @@
   <div class="image-annotation-wrapper"
        cdkDrag
        [cdkDragFreeDragPosition]="dragPosition()"
-
        [style.transform-origin]="'0 0'"
   >
     <div
@@ -56,7 +55,8 @@
           <div class="annotation" [style.background-color]="annotation.color">
             <div class="annotation-content">
             <textarea
-              [value]="annotation.text"
+              [ngModel]="annotation.text"
+              (ngModelChange)="updateAnnotationText(annotation.id, $event)"
               placeholder="Введите текст аннотации..."
               class="annotation-textarea"
             ></textarea>

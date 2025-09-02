@@ -1,4 +1,4 @@
-import {Component, OnInit, signal, WritableSignal} from '@angular/core';
+import {Component, OnInit, WritableSignal} from '@angular/core';
 import {DocumentService} from '../../services/document.service';
 import {Document} from '../../models/document.model';
 import {PageComponent} from '../page-component/page-component';

@@ -1,5 +1,5 @@
 <mat-toolbar>
-  <span>{{ documentSignal()?.name | titlecase }}</span>
+  <span class="title">{{ documentSignal()?.name | titlecase }}</span>
   <span class="spacer"></span>
   <button matButton="filled" (click)="clearAllAnnotations()">Удалить аннотации</button>
   <button matButton="filled" (click)="save()">Сохранить документ</button>
