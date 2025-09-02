@@ -1,0 +1,9 @@
+@let doc = docSignal();
+@if (doc !== null) {
+  <div class="pages-wrapper">
+    @for (p of doc.pages; track p.number) {
+      <app-page-component [page]="p"></app-page-component>
+    }
+  </div>
+}
+

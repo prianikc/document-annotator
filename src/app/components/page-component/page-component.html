@@ -1,0 +1,74 @@
+<div class="page-container">
+  <div class="zoom-controls">
+    <div class="zoom-controls">
+      <button mat-button (click)="resetScale()" class="zoom-button">
+        Сбросить масштаб
+      </button>
+      <button mat-icon-button (click)="zoomOut()">
+        <mat-icon>zoom_out</mat-icon>
+      </button>
+      <span>{{ getScaleDisplayValue() }}x</span>
+      <button mat-icon-button (click)="zoomIn()">
+        <mat-icon>zoom_in</mat-icon>
+      </button>
+      <span class="spacer"></span>
+      <button mat-button (click)="resetPosition()" class="zoom-button">
+        Сбросить позицию
+      </button>
+    </div>
+  </div>
+
+  <div class="image-annotation-wrapper"
+       cdkDrag
+       [cdkDragFreeDragPosition]="dragPosition()"
+
+       [style.transform-origin]="'0 0'"
+  >
+    <div
+      [style.transform]="scaleTransform()"
+      class="daasdas"
+    >
+
+      <div
+        #imageContainer
+        class="image-container"
+      >
+        <img
+          #imageElement
+          [src]="page.imageUrl"
+          [alt]="page.number + ' страница'"
+          (auxclick)="addAnnotation($event)"
+          (load)="onImageLoad()"
+          class="document-image"
+        >
+      </div>
+
+      @for (annotation of currentAnnotations(); track annotation.id) {
+        <div
+          class="annotation-wrapper"
+          cdkDrag
+          [style.left.px]="calculateAbsoluteAnnotationX(annotation)"
+          [style.top.px]="calculateAbsoluteAnnotationY(annotation)"
+          [style.width.px]="calculateAnnotationWidth(annotation)"
+          [style.height.px]="calculateAnnotationHeight(annotation)"
+          [style.z-index]="annotation.zIndex"
+        >
+          <div class="annotation" [style.background-color]="annotation.color">
+            <div class="annotation-content">
+            <textarea
+              [value]="annotation.text"
+              placeholder="Введите текст аннотации..."
+              class="annotation-textarea"
+            ></textarea>
+              <div class="annotation-actions">
+                <button mat-icon-button (click)="deleteAnnotation(annotation)">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

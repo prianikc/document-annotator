@@ -1,0 +1,9 @@
+<mat-toolbar>
+  <span>{{ documentSignal()?.name | titlecase }}</span>
+  <span class="spacer"></span>
+  <button matButton="filled" (click)="clearAllAnnotations()">Удалить аннотации</button>
+  <button matButton="filled" (click)="save()">Сохранить документ</button>
+</mat-toolbar>
+<div class="content-wrapper">
+  <router-outlet></router-outlet>
+</div>

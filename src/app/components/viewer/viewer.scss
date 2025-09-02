@@ -1,0 +1,17 @@
+mat-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #d7e3ff;
+  z-index: 3000;
+  margin-bottom: 70px;
+  .spacer {
+    flex: 1 1 auto;
+  }
+  button {
+    margin-left: 8px;
+  }
+}
+.content-wrapper{
+  margin-top: 70px;
+}

@@ -1,0 +1,137 @@
+.page-container {
+  width: 768px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 12px auto 24px;
+  position: relative;
+
+  .zoom-controls {
+    background-color: #e3e5f1;
+    width: 100%;
+    z-index: 2000;
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .drag-container {
+    position: relative;
+    display: inline-block;
+    cursor: move;
+  }
+
+  .image-container {
+    position: relative;
+    display: inline-block;
+    transform-origin: 0 0;
+
+    .document-image {
+      display: block;
+      max-width: none;
+    }
+  }
+
+  .annotation-wrapper {
+    position: absolute;
+    padding: 5px;
+    border: #000;
+
+    .annotation {
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      opacity: 0.85;
+      backdrop-filter: blur(5px);
+      position: relative;
+      min-width: 200px;
+      max-width: 300px;
+    }
+
+    .annotation:hover {
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .annotation-content {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .annotation-textarea {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 6px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.3;
+      background: rgba(255, 255, 255, 0.2);
+      color: #333;
+      resize: vertical;
+      min-height: 60px;
+      transition: all 0.3s ease;
+    }
+
+    .annotation-textarea:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .annotation-textarea::placeholder {
+      color: rgba(0, 0, 0, 0.5);
+      font-size: 12px;
+    }
+
+    /* Стили для кнопки удаления (крестик) */
+    .annotation-actions {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 10;
+    }
+
+    .annotation-actions button {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .annotation-actions button:hover {
+      background: rgba(255, 0, 0, 0.2);
+      transform: scale(1.1);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .annotation-actions mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      color: rgba(0, 0, 0, 0.7);
+    }
+
+    /* Стили для координат */
+    .annotation-content > div:not(.annotation-actions) {
+      font-size: 11px;
+      color: rgba(0, 0, 0, 0.6);
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+  }
+}
